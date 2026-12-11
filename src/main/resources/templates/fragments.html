@@ -1,0 +1,8 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><body>
+<aside th:fragment="sidebar" class="sidebar">
+<a class="brand" th:href="@{/}"><span class="brand-mark">G</span><span><b>Gomindz</b><small>HR System</small></span></a>
+<div class="nav-label">WORKSPACE</div>
+<a th:href="@{/}" class="nav-link">▦ Dashboard</a><a th:href="@{/employees}" class="nav-link">♙ Employees</a><a th:href="@{/employees/archived}" class="nav-link">▣ Archived</a><a th:href="@{/attendance}" class="nav-link">◷ Attendance</a><a th:href="@{/leaves}" class="nav-link">▢ Leave Management</a><a th:href="@{/payroll}" class="nav-link">▤ Payroll</a><a th:href="@{/performance}" class="nav-link">⌁ Performance</a><a th:href="@{/bulk}" class="nav-link">⇅ Bulk Operations</a><a th:href="@{/activities}" class="nav-link">◴ Activities</a><a th:href="@{/reports}" class="nav-link">▥ Reports</a>
+<div class="sidebar-foot">Admin Workspace <small>Local demonstration environment</small></div></aside>
+<div th:fragment="alerts"><div class="alert success" th:if="${success}" th:text="${success}"></div><div class="alert error" th:if="${error}" th:text="${error}"></div></div>
+</body></html>

@@ -1,0 +1,3 @@
+firstName,lastName,email,phone,department,designation,city,salary,status,employmentType,joinDate
+Rohan,Kapoor,rohan.kapoor@example.com,9876502001,Engineering,Backend Developer,Hyderabad,650000,Active,Full Time,2025-06-16
+Meera,Das,meera.das@example.com,9876502002,Human Resources,HR Associate,Bengaluru,480000,Active,Full Time,2025-07-01
