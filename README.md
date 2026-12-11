@@ -1,104 +1,80 @@
 # Gomindz HR System
 
 A Java 21 / Spring Boot 3.5.7 HR management application built with Spring MVC, Thymeleaf, Spring Data JPA, Hibernate and an H2 file database.
+Gomindz HR Management System is a Java-based web application designed to simplify and automate human resource management activities within an organization. It provides a centralized platform for managing employee information, attendance, leave requests, payroll records, performance reviews, and HR reports. The application is developed using Java, Spring Boot, Spring Data JPA, Thymeleaf, and an H2 database. It features a user-friendly dashboard that helps administrators monitor employee information and HR activities efficiently. This project demonstrates practical knowledge of Java full-stack development, database management, MVC architecture, and CRUD operations.
 
-## Implemented modules
+Key Features
 
-- Dashboard with live employee, attendance, leave and activity counts
-- Employee directory with search, add, edit and soft archive / restore
-- Attendance register with Present, Absent, Half-day and On Leave statuses, check-in / check-out and duplicate-per-employee/date prevention
-- Leave requests with date validation and approve / reject workflow
-- Payroll records with net-pay arithmetic (basic + allowances - deductions)
-- Performance reviews with 1–5 ratings, feedback and goals
-- Bulk employee CSV import and employee CSV export
-- Activity log and live record-count reports
-- H2 persistence; sample employee data is inserted only when the employee table is empty
+Dashboard: Displays employee statistics and HR summaries.
 
-> Portfolio/demo scope: payroll tax, PF/ESI, payslip generation, statutory compliance, authentication/roles, approval chains, and production security are not included. Payroll values are entered by an administrator and net pay is calculated from those inputs. Configure security and review local employment laws before any real deployment.
+Employee Management: Add, view, edit, and manage employee records.
 
-## Requirements
+Employee Directory: View employee information in an organized format.
 
-- JDK 21
-- Apache Maven 3.6.3+
-- Git (for GitHub upload)
+Employee Archiving: Archive and restore employee records.
 
-Check:
-```powershell
-java -version
-mvn -version
-git --version
-```
+Attendance Management: Maintain daily attendance records.
 
-## Run on Windows
+Attendance Status: Track Present, Absent, Half-day, and On Leave statuses.
 
-Extract the ZIP, open PowerShell in the `Gomindz-HR-System` folder (the folder containing `pom.xml`) and run:
+Leave Management: Submit, review, approve, and reject leave requests.
 
-```powershell
-mvn clean test
-mvn spring-boot:run
-```
+Payroll Management: Store salary details, allowances, and deductions.
 
-Open http://localhost:8080/
+Performance Management: Maintain employee performance reviews.
 
-To build an executable JAR:
-```powershell
-mvn clean package
-java -jar target/gomindz-hr-system-1.0.0.jar
-```
+Bulk Employee Import: Import employee information using CSV files.
 
-## Main routes
+Employee Export: Export employee records into CSV format.
 
-| URL | Module |
-|---|---|
-| `/` | Dashboard |
-| `/employees` | Employee directory |
-| `/employees/new` | Add employee |
-| `/employees/archived` | Archived employees |
-| `/attendance` | Attendance |
-| `/leaves` | Leave management |
-| `/payroll` | Payroll |
-| `/performance` | Performance reviews |
-| `/bulk` | CSV import |
-| `/activities` | Activity log |
-| `/reports` | Reports |
-| `/h2-console` | H2 database console |
+Activity Tracking: Maintain records of important HR activities.
 
-H2 console settings: JDBC URL `jdbc:h2:file:./data/gomindz_hr`, user `sa`, blank password, driver `org.h2.Driver`.
+Reports: View HR-related information and summaries.
 
-The H2 database is stored in `data/`. It is intentionally excluded from Git via `.gitignore`; do not delete it if you want to retain local records.
+Technologies Used
 
-## Bulk CSV import format
+Programming Language: Java 21
 
-Header and column order:
-```csv
-firstName,lastName,email,phone,department,designation,city,salary,status,employmentType,joinDate
-```
-Use `yyyy-MM-dd` for `joinDate`. Duplicate email addresses are skipped. The importer expects simple comma-separated fields; quote/escape support for commas inside fields is not implemented.
+Backend Framework: Spring Boot 3.5.7
 
-## GitHub upload (PowerShell)
+Frontend: HTML, CSS, Thymeleaf
 
-Create an empty GitHub repository, then from this project folder:
+Database: H2 Database
 
-```powershell
-git init
-git add .
-git commit -m "Build Gomindz HR management system"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-git push -u origin main
-```
+ORM Framework: Spring Data JPA / Hibernate
 
-If `origin` already exists:
-```powershell
-git remote set-url origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-git push -u origin main
-```
+Build Tool: Apache Maven
 
-Do not commit database files, passwords, API keys or personal employee data.
+Architecture: Model-View-Controller (MVC)
 
-## Notes
+Version Control: Git
 
-- Sample employees are fictional demo records.
-- The app uses `spring.jpa.hibernate.ddl-auto=update`; keep a backup before changing entity definitions on a database with important data.
-- Attendance does not automatically mark a person absent when no record exists.
-- Each employee can have one attendance row per date. The unique database constraint protects against duplicates.
+Code Hosting: GitHub
+
+Project Structure
+
+src/main/java – Java application source code.
+
+src/main/resources/templates – Thymeleaf HTML pages.
+
+src/main/resources/static – CSS and static resources.
+
+application.properties – Application and database configuration.
+
+pom.xml – Maven dependencies and build configuration.
+
+README.md – Project documentation.
+
+RUN-WINDOWS.bat – Windows application startup script.
+
+Prerequisites
+
+Install Java Development Kit (JDK 21).
+
+Install Apache Maven.
+
+Install Git.
+
+Install an IDE such as IntelliJ IDEA, Eclipse, or VS Code.
+
+Ensure Java and Maven are configured in the system PATH.
